@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berita Terkini</title>
+
+    <!-- CSS -->
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f8;
+            color: #333;
+        }
+
+        header {
+            background-color: #b30000;
+            color: white;
+            padding: 15px 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        nav {
+            background-color: #800000;
+            padding: 10px 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .news {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .card-content h3 {
+            margin-top: 0;
+            font-size: 18px;
+        }
+
+        .card-content p {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .date {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 8px;
+        }
+
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+
+        button {
+            background-color: #b30000;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #800000;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Portal Berita Terkini</h1>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Nasional</a>
+        <a href="#">Internasional</a>
+        <a href="#">Teknologi</a>
+        <a href="#">Olahraga</a>
+    </nav>
+
+    <div class="container">
+        <h2>Berita Terbaru Hari Ini</h2>
+        <div class="news" id="newsList"></div>
+    </div>
+
+    <footer>
+        <p>&copy; AIDIL FITHROH</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        const newsData = [
+            {
+                title: "Pemerintah Umumkan Kebijakan Baru",
+                date: "16 Desember 2025",
+                image: "https://picsum.photos/400/200?random=1",
+                description: "Pemerintah resmi mengumumkan kebijakan baru yang bertujuan untuk meningkatkan kesejahteraan masyarakat di berbagai sektor."
+            },
+            {
+                title: "Perkembangan Teknologi AI di Indonesia",
+                date: "16 Desember 2025",
+                image: "https://picsum.photos/400/200?random=2",
+                description: "Teknologi kecerdasan buatan semakin berkembang dan mulai diterapkan di bidang pendidikan, kesehatan, dan industri."
+            },
+            {
+                title: "Tim Nasional Raih Kemenangan",
+                date: "15 Desember 2025",
+                image: "https://picsum.photos/400/200?random=3",
+                description: "Tim nasional Indonesia berhasil meraih kemenangan penting dalam laga persahabatan internasional."
+            }
+        ];
+
+        const newsList = document.getElementById("newsList");
+
+        function loadNews() {
+            newsData.forEach(news => {
+                const card = document.createElement("div");
+                card.className = "card";
+
+                card.innerHTML = `
+                    <img src="${news.image}" alt="Berita">
+                    <div class="card-content">
+                        <div class="date">${news.date}</div>
+                        <h3>${news.title}</h3>
+                        <p>${news.description}</p>
+                        <button>Baca Selengkapnya</button>
+                    </div>
+                `;
+
+                newsList.appendChild(card);
+            });
+        }
+
+        loadNews();
+    </script>
+
+</body>
+</html>
